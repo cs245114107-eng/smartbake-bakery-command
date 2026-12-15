@@ -104,13 +104,8 @@ function Dashboard() {
         subtitle={`Here is how ${data.settings.bakeryName} is doing today.`}
       >
         <Button asChild>
-          <Link to="/admin/production">
-            <Flame /> New production
-          </Link>
-        </Button>
-        <Button asChild variant="outline">
-          <Link to="/admin/sales">
-            <IndianRupee /> Record sale
+          <Link to="/admin/materials">
+            <Wheat /> Raw materials
           </Link>
         </Button>
       </PageHeader>
@@ -265,11 +260,6 @@ function Dashboard() {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel
           title="Raw Material Alerts"
-          action={
-            <Button asChild variant="link" size="sm">
-              <Link to="/admin/stock">Open stock</Link>
-            </Button>
-          }
         >
           <ul className="space-y-2">
             {lowMaterials.length === 0 && (
@@ -290,11 +280,6 @@ function Dashboard() {
         </Panel>
         <Panel
           title="Expired Product Alerts"
-          action={
-            <Button asChild variant="link" size="sm">
-              <Link to="/admin/waste">Record waste</Link>
-            </Button>
-          }
         >
           <ul className="space-y-2">
             {expiry.length === 0 && (

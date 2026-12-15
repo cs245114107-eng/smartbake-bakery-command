@@ -12,9 +12,6 @@ export const Route = createFileRoute("/worker")({
 
 const nav: NavItem[] = [
   { to: "/worker", label: "My Tasks", icon: ClipboardList, exact: true },
-  { to: "/worker/production", label: "Production Status", icon: Flame },
-  { to: "/worker/stock", label: "Stock View", icon: Boxes },
-  { to: "/worker/salary", label: "My Salary", icon: Wallet },
 ];
 
 function WorkerLayout() {
