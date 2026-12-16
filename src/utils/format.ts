@@ -60,3 +60,7 @@ export function newId(prefix: string): string {
   counter += 1;
   return `${prefix}-${Date.now().toString(36)}${counter}`;
 }
+
+/** Quantity with up to 4 decimals, for small recipe amounts such as 0.0015 kg. */
+export const qty = (n: number) =>
+  Number(n.toFixed(4)).toLocaleString("en-IN", { maximumFractionDigits: 4 });

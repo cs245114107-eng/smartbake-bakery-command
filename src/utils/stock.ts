@@ -217,3 +217,47 @@ export function nextBatchNo(batches: Batch[], date: string): string {
   while (batches.some((b) => b.batchNo === `${prefix}${String(n).padStart(2, "0")}`)) n += 1;
   return `${prefix}${String(n).padStart(2, "0")}`;
 }
+
+export interface Movement {
+  id: string;
+  date: string;
+  item: string;
+  kind: "Raw Material" | "Finished Product";
+  type: "Stock In" | "Stock Out";
+  quantity: number;
+  unit: string;
+  source: string;
+}
+
+/** Stock movement history, newest first, built from the records that changed stock. */
+export function stockMovements(data: {
+  materials: Material[];
+  products: Product[];
+  batches: Batch[];
+  sales: Sale[];
+  waste: WasteRecord[];
+  stockIns: { id: string; date: string; materialId: string; quantity: number; note: string }[];
+}): Movement[] {
+  const material = (id: string) => data.materials.find((m) => m.id === id);
+  const productName = (id: string) => data.products.find((p) => p.id === id)?.name ?? "Removed product";
+  const out: Movement[] = [];
+  for (const s of data.stockIns) {
+    const m = material(s.materialId);
+    out.push({ id: s.id, date: s.date, item: m?.name ?? "Removed material", kind: "Raw Material", type: "Stock In", quantity: s.quantity, unit: m?.unit ?? "", source: s.note || "Supplier delivery" });
+  }
+  for (const b of data.batches) {
+    if (b.status !== "Completed") continue;
+    out.push({ id: `${b.id}-in`, date: b.date, item: productName(b.productId), kind: "Finished Product", type: "Stock In", quantity: b.quantity, unit: "pcs", source: `Production batch ${b.batchNo}` });
+    for (const u of b.materialsUsed) {
+      const m = material(u.materialId);
+      out.push({ id: `${b.id}-${u.materialId}`, date: b.date, item: m?.name ?? "Removed material", kind: "Raw Material", type: "Stock Out", quantity: u.quantity, unit: m?.unit ?? "", source: `Used in batch ${b.batchNo}` });
+    }
+  }
+  for (const s of data.sales) {
+    out.push({ id: s.id, date: s.date, item: productName(s.productId), kind: "Finished Product", type: "Stock Out", quantity: s.quantity, unit: "pcs", source: `${s.channel} sale to ${s.customer}` });
+  }
+  for (const w of data.waste) {
+    out.push({ id: w.id, date: w.date, item: productName(w.productId), kind: "Finished Product", type: "Stock Out", quantity: w.quantity, unit: "pcs", source: `${w.kind}: ${w.reason}` });
+  }
+  return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
