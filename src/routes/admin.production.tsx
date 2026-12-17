@@ -113,7 +113,10 @@ function ProductionPage() {
   const advance = (b: Batch) => {
     const next = b.status === "Planned" ? "In Progress" : "Completed";
     const result = setBatchStatus(b.id, next);
-    if (!result.ok) return toast.error(result.error);
+    if (!result.ok) {
+      toast.error(result.error);
+      return;
+    }
     toast.success(
       next === "Completed"
         ? `${b.batchNo} completed. ${b.quantity} ${product(b.productId)?.name ?? "items"} added to finished stock and raw materials deducted.`
