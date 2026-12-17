@@ -17,9 +17,16 @@ import { Route as AdminFinishedRouteImport } from './routes/admin.finished'
 import { Route as AdminMaterialsRouteImport } from './routes/admin.materials'
 import { Route as AdminProductionRouteImport } from './routes/admin.production'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
+import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminSalesRouteImport } from './routes/admin.sales'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminStockRouteImport } from './routes/admin.stock'
+import { Route as AdminWasteRouteImport } from './routes/admin.waste'
 import { Route as AdminWorkersRouteImport } from './routes/admin.workers'
+import { Route as WorkerIndexRouteImport } from './routes/worker.index'
+import { Route as WorkerProductionRouteImport } from './routes/worker.production'
+import { Route as WorkerSalaryRouteImport } from './routes/worker.salary'
+import { Route as WorkerStockRouteImport } from './routes/worker.stock'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -61,9 +68,19 @@ const AdminProductsRoute = AdminProductsRouteImport.update({
   path: '/products',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSalesRoute = AdminSalesRouteImport.update({
   id: '/sales',
   path: '/sales',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminStockRoute = AdminStockRouteImport.update({
@@ -71,50 +88,95 @@ const AdminStockRoute = AdminStockRouteImport.update({
   path: '/stock',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminWasteRoute = AdminWasteRouteImport.update({
+  id: '/waste',
+  path: '/waste',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminWorkersRoute = AdminWorkersRouteImport.update({
   id: '/workers',
   path: '/workers',
   getParentRoute: () => AdminRoute,
 } as any)
+const WorkerIndexRoute = WorkerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WorkerRoute,
+} as any)
+const WorkerProductionRoute = WorkerProductionRouteImport.update({
+  id: '/production',
+  path: '/production',
+  getParentRoute: () => WorkerRoute,
+} as any)
+const WorkerSalaryRoute = WorkerSalaryRouteImport.update({
+  id: '/salary',
+  path: '/salary',
+  getParentRoute: () => WorkerRoute,
+} as any)
+const WorkerStockRoute = WorkerStockRouteImport.update({
+  id: '/stock',
+  path: '/stock',
+  getParentRoute: () => WorkerRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/worker': typeof WorkerRoute
+  '/worker': typeof WorkerRouteWithChildren
   '/admin/finished': typeof AdminFinishedRoute
   '/admin/materials': typeof AdminMaterialsRoute
   '/admin/production': typeof AdminProductionRoute
   '/admin/products': typeof AdminProductsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/sales': typeof AdminSalesRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/stock': typeof AdminStockRoute
+  '/admin/waste': typeof AdminWasteRoute
   '/admin/workers': typeof AdminWorkersRoute
+  '/worker/production': typeof WorkerProductionRoute
+  '/worker/salary': typeof WorkerSalaryRoute
+  '/worker/stock': typeof WorkerStockRoute
   '/admin/': typeof AdminIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/worker': typeof WorkerRoute
   '/admin/finished': typeof AdminFinishedRoute
   '/admin/materials': typeof AdminMaterialsRoute
   '/admin/production': typeof AdminProductionRoute
   '/admin/products': typeof AdminProductsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/sales': typeof AdminSalesRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/stock': typeof AdminStockRoute
+  '/admin/waste': typeof AdminWasteRoute
   '/admin/workers': typeof AdminWorkersRoute
+  '/worker/production': typeof WorkerProductionRoute
+  '/worker/salary': typeof WorkerSalaryRoute
+  '/worker/stock': typeof WorkerStockRoute
   '/admin': typeof AdminIndexRoute
+  '/worker': typeof WorkerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
-  '/worker': typeof WorkerRoute
+  '/worker': typeof WorkerRouteWithChildren
   '/admin/finished': typeof AdminFinishedRoute
   '/admin/materials': typeof AdminMaterialsRoute
   '/admin/production': typeof AdminProductionRoute
   '/admin/products': typeof AdminProductsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/admin/sales': typeof AdminSalesRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin/stock': typeof AdminStockRoute
+  '/admin/waste': typeof AdminWasteRoute
   '/admin/workers': typeof AdminWorkersRoute
+  '/worker/production': typeof WorkerProductionRoute
+  '/worker/salary': typeof WorkerSalaryRoute
+  '/worker/stock': typeof WorkerStockRoute
   '/admin/': typeof AdminIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -126,22 +188,35 @@ export interface FileRouteTypes {
     | '/admin/materials'
     | '/admin/production'
     | '/admin/products'
+    | '/admin/reports'
     | '/admin/sales'
+    | '/admin/settings'
     | '/admin/stock'
+    | '/admin/waste'
     | '/admin/workers'
+    | '/worker/production'
+    | '/worker/salary'
+    | '/worker/stock'
     | '/admin/'
+    | '/worker/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/worker'
     | '/admin/finished'
     | '/admin/materials'
     | '/admin/production'
     | '/admin/products'
+    | '/admin/reports'
     | '/admin/sales'
+    | '/admin/settings'
     | '/admin/stock'
+    | '/admin/waste'
     | '/admin/workers'
+    | '/worker/production'
+    | '/worker/salary'
+    | '/worker/stock'
     | '/admin'
+    | '/worker'
   id:
     | '__root__'
     | '/'
@@ -151,16 +226,23 @@ export interface FileRouteTypes {
     | '/admin/materials'
     | '/admin/production'
     | '/admin/products'
+    | '/admin/reports'
     | '/admin/sales'
+    | '/admin/settings'
     | '/admin/stock'
+    | '/admin/waste'
     | '/admin/workers'
+    | '/worker/production'
+    | '/worker/salary'
+    | '/worker/stock'
     | '/admin/'
+    | '/worker/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
-  WorkerRoute: typeof WorkerRoute
+  WorkerRoute: typeof WorkerRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -221,11 +303,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProductsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/sales': {
       id: '/admin/sales'
       path: '/sales'
       fullPath: '/admin/sales'
       preLoaderRoute: typeof AdminSalesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/stock': {
@@ -235,12 +331,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminStockRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/waste': {
+      id: '/admin/waste'
+      path: '/waste'
+      fullPath: '/admin/waste'
+      preLoaderRoute: typeof AdminWasteRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/workers': {
       id: '/admin/workers'
       path: '/workers'
       fullPath: '/admin/workers'
       preLoaderRoute: typeof AdminWorkersRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/worker/': {
+      id: '/worker/'
+      path: '/'
+      fullPath: '/worker/'
+      preLoaderRoute: typeof WorkerIndexRouteImport
+      parentRoute: typeof WorkerRoute
+    }
+    '/worker/production': {
+      id: '/worker/production'
+      path: '/production'
+      fullPath: '/worker/production'
+      preLoaderRoute: typeof WorkerProductionRouteImport
+      parentRoute: typeof WorkerRoute
+    }
+    '/worker/salary': {
+      id: '/worker/salary'
+      path: '/salary'
+      fullPath: '/worker/salary'
+      preLoaderRoute: typeof WorkerSalaryRouteImport
+      parentRoute: typeof WorkerRoute
+    }
+    '/worker/stock': {
+      id: '/worker/stock'
+      path: '/stock'
+      fullPath: '/worker/stock'
+      preLoaderRoute: typeof WorkerStockRouteImport
+      parentRoute: typeof WorkerRoute
     }
   }
 }
@@ -250,8 +381,11 @@ interface AdminRouteChildren {
   AdminMaterialsRoute: typeof AdminMaterialsRoute
   AdminProductionRoute: typeof AdminProductionRoute
   AdminProductsRoute: typeof AdminProductsRoute
+  AdminReportsRoute: typeof AdminReportsRoute
   AdminSalesRoute: typeof AdminSalesRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
   AdminStockRoute: typeof AdminStockRoute
+  AdminWasteRoute: typeof AdminWasteRoute
   AdminWorkersRoute: typeof AdminWorkersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -261,18 +395,38 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminMaterialsRoute: AdminMaterialsRoute,
   AdminProductionRoute: AdminProductionRoute,
   AdminProductsRoute: AdminProductsRoute,
+  AdminReportsRoute: AdminReportsRoute,
   AdminSalesRoute: AdminSalesRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
   AdminStockRoute: AdminStockRoute,
+  AdminWasteRoute: AdminWasteRoute,
   AdminWorkersRoute: AdminWorkersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface WorkerRouteChildren {
+  WorkerProductionRoute: typeof WorkerProductionRoute
+  WorkerSalaryRoute: typeof WorkerSalaryRoute
+  WorkerStockRoute: typeof WorkerStockRoute
+  WorkerIndexRoute: typeof WorkerIndexRoute
+}
+
+const WorkerRouteChildren: WorkerRouteChildren = {
+  WorkerProductionRoute: WorkerProductionRoute,
+  WorkerSalaryRoute: WorkerSalaryRoute,
+  WorkerStockRoute: WorkerStockRoute,
+  WorkerIndexRoute: WorkerIndexRoute,
+}
+
+const WorkerRouteWithChildren =
+  WorkerRoute._addFileChildren(WorkerRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
-  WorkerRoute: WorkerRoute,
+  WorkerRoute: WorkerRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
